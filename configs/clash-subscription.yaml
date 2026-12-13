@@ -1,0 +1,77 @@
+# Clash (mihomo) 订阅片段示例：替换 YOUR_XXX 后使用
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  respect-rules: true
+  nameserver:
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
+
+proxies:
+  - name: VPS-REALITY
+    type: vless
+    server: YOUR_VPS_HOST
+    port: 443
+    uuid: YOUR_UUID
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: YOUR_REALITY_PUBLIC_KEY
+      short-id: YOUR_SHORT_ID
+
+  - name: VPS-HY2
+    type: hysteria2
+    server: YOUR_VPS_HOST
+    port: 443
+    password: YOUR_HY2_PASSWORD
+    sni: YOUR_DOMAIN
+    skip-cert-verify: false
+
+  # frp 家宽中转：连 VPS 的中转端口，出口是朋友家宽带
+  - name: Home-Relay
+    type: socks5
+    server: YOUR_VPS_HOST
+    port: YOUR_RELAY_PORT
+    username: YOUR_SOCKS_USER
+    password: YOUR_SOCKS_PASS
+    udp: false
+
+  # URnetwork 钉住的住宅节点；dialer-proxy 让它链式挂 VPS 前置，
+  # 在拦高端口直连的网络（校园 WiFi）下也能通
+  - name: Residential-01
+    type: http
+    server: YOUR_RESIDENTIAL_HOST
+    port: YOUR_RESIDENTIAL_PORT
+    tls: true
+    dialer-proxy: VPS-HY2
+
+proxy-groups:
+  - name: 日常
+    type: url-test
+    url: https://www.google.com/generate_204
+    interval: 300
+    proxies:
+      - VPS-HY2
+      - VPS-REALITY
+
+  - name: 住宅出口
+    type: fallback
+    url: https://www.google.com/generate_204
+    interval: 300
+    proxies:
+      - Residential-01
+      - Home-Relay
+
+rules:
+  # 对 IP 类型敏感的服务钉死走住宅出口，掉线也不切直连
+  - DOMAIN-SUFFIX,example.com,住宅出口
+  - MATCH,日常

@@ -1,0 +1,21 @@
+# 凭据与私密文件：永远不进仓库
+*.env
+.env.*
+*pass*
+*token*
+*secret*
+*.key
+*.pem
+jwt*
+account*.env
+*credentials*
+
+# 替换了真实值的配置（模板在 configs/，真实版放仓库外）
+*.local.*
+*-real.*
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp

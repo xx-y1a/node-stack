@@ -1,0 +1,9 @@
+# frps 服务端（放在 VPS 上）
+bindPort = 7000
+
+[auth]
+method = "token"
+token = "YOUR_FRP_TOKEN"
+
+# 可选：限制 frpc 只能绑这些远程端口
+# allowPorts = [{ start = 10000, end = 10100 }]

@@ -1,0 +1,17 @@
+# Hysteria2 服务端示例：替换 YOUR_XXX 后使用
+listen: :443
+
+tls:
+  cert: /etc/hysteria/YOUR_DOMAIN.crt
+  key: /etc/hysteria/YOUR_DOMAIN.key
+  # 没有域名时可用自签证书，客户端需开 skip-cert-verify
+
+auth:
+  type: password
+  password: YOUR_HY2_PASSWORD
+
+masquerade:
+  type: proxy
+  proxy:
+    url: https://www.apple.com
+    rewriteHost: true

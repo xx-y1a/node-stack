@@ -1,0 +1,15 @@
+# frpc 客户端（放在朋友电脑上，主动外连 VPS）
+serverAddr = "YOUR_VPS_HOST"
+serverPort = 7000
+loginFailExit = false
+
+[auth]
+method = "token"
+token = "YOUR_FRP_TOKEN"
+
+[[proxies]]
+name = "home-socks"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 10808
+remotePort = YOUR_RELAY_PORT
